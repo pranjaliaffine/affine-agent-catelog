@@ -1,0 +1,176 @@
+{
+  "contract_version": "1.1",
+  "agent_name": "document_ingestion",
+  "version": "1.0",
+  "category": "Document & Data",
+  "kind": "rule_based",
+  "entrypoint": "agent_library.document_ingestion.agent:DocumentIngestionAgent",
+  "registry_name": "document_ingestion",
+  "inputs": [
+    {
+      "name": "file_path",
+      "type": "string",
+      "semantic_type": "document.uploaded_file",
+      "required": true,
+      "description": "Path to the uploaded file.",
+      "example": null
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "semantic_type": "document.filename",
+      "required": false,
+      "description": "Original filename.",
+      "example": null
+    },
+    {
+      "name": "source_document_id",
+      "type": "string",
+      "semantic_type": "document.source_id",
+      "required": false,
+      "description": "Caller-supplied document identifier, if any.",
+      "example": null
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "semantic_type": "document.project_id",
+      "required": false,
+      "description": "Owning project/workspace.",
+      "example": null
+    },
+    {
+      "name": "mime_type",
+      "type": "string",
+      "semantic_type": "document.mime_type",
+      "required": false,
+      "description": "MIME type, if known.",
+      "example": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "document_id",
+      "type": "string",
+      "semantic_type": "document.id",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "document_type",
+      "type": "string",
+      "semantic_type": "document.type",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "mime_type",
+      "type": "string",
+      "semantic_type": "document.mime_type",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "semantic_type": "document.language",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "text_content",
+      "type": "string",
+      "semantic_type": "document.text",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "metadata",
+      "type": "object",
+      "semantic_type": "document.metadata",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "chunks",
+      "type": "array",
+      "semantic_type": "document.chunks",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "ocr_applied",
+      "type": "boolean",
+      "semantic_type": "document.ocr_applied",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "extraction_confidence",
+      "type": "number",
+      "semantic_type": "document.extraction_confidence",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "fingerprint",
+      "type": "string",
+      "semantic_type": "document.fingerprint",
+      "required": false,
+      "description": "",
+      "example": null
+    }
+  ],
+  "depends_on": [],
+  "enables": [
+    "entity_extraction",
+    "graphrag_index_agent",
+    "document_classification_agent",
+    "risk_analysis_agent"
+  ],
+  "compatible_agents": [
+    "entity_extraction",
+    "graphrag_index_agent",
+    "document_classification_agent"
+  ],
+  "consumes": [
+    "document.filename",
+    "document.mime_type",
+    "document.project_id",
+    "document.source_id",
+    "document.uploaded_file"
+  ],
+  "produces": [
+    "document.chunks",
+    "document.extraction_confidence",
+    "document.fingerprint",
+    "document.id",
+    "document.language",
+    "document.metadata",
+    "document.mime_type",
+    "document.normalized",
+    "document.ocr_applied",
+    "document.text",
+    "document.type"
+  ],
+  "workflow_position": {
+    "can_start": true,
+    "can_end": false,
+    "preferred_stage": "ingestion"
+  },
+  "idempotent": true,
+  "side_effects": false,
+  "default_retry": {
+    "max_attempts": 2,
+    "base_delay": 1.0
+  }
+}

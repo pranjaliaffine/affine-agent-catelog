@@ -1,0 +1,328 @@
+{
+  "agent_name": "document_ingestion",
+  "version": "1.0",
+  "category": "Document & Data",
+  "description": "Ingests uploaded documents, detects file type, extracts text and metadata, runs OCR for scanned images/PDFs when needed, detects language, normalizes content, chunks it, and emits a deterministic document_id and fingerprint. Domain-independent and reusable across KYC, legal, insurance, healthcare, HR, vendor onboarding, and research.",
+  "kind": "rule_based",
+  "capabilities": [
+    {
+      "name": "document_type_detection",
+      "description": "Detect file type from MIME/extension."
+    },
+    {
+      "name": "text_extraction",
+      "description": "Extract raw text from documents."
+    },
+    {
+      "name": "metadata_extraction",
+      "description": "Extract document metadata."
+    },
+    {
+      "name": "ocr",
+      "description": "Optical character recognition for scanned inputs."
+    },
+    {
+      "name": "language_detection",
+      "description": "Detect the document's language."
+    },
+    {
+      "name": "document_chunking",
+      "description": "Chunk text for downstream indexing."
+    },
+    {
+      "name": "content_normalization",
+      "description": "Normalize and fingerprint content."
+    }
+  ],
+  "keywords": [
+    "document",
+    "ingestion",
+    "ocr",
+    "pdf",
+    "docx",
+    "xlsx",
+    "text-extraction",
+    "chunking",
+    "normalization",
+    "graphrag",
+    "preprocessing",
+    "fingerprint"
+  ],
+  "business_use_cases": [
+    "Normalize uploaded files before any downstream extraction or analysis.",
+    "Prepare documents for GraphRAG indexing.",
+    "OCR scanned KYC/legal/insurance documents into searchable text.",
+    "Chunk long documents for retrieval and LLM processing."
+  ],
+  "required_inputs": [
+    {
+      "name": "file_path",
+      "type": "string",
+      "description": "Path to the uploaded file.",
+      "required": true,
+      "example": null
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "description": "Original filename.",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "source_document_id",
+      "type": "string",
+      "description": "Caller-supplied document identifier, if any.",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "project_id",
+      "type": "string",
+      "description": "Owning project/workspace.",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "mime_type",
+      "type": "string",
+      "description": "MIME type, if known.",
+      "required": false,
+      "example": null
+    }
+  ],
+  "produced_outputs": [
+    {
+      "name": "document_id",
+      "type": "string",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "document_type",
+      "type": "string",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "mime_type",
+      "type": "string",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "text_content",
+      "type": "string",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "metadata",
+      "type": "object",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "chunks",
+      "type": "array",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "ocr_applied",
+      "type": "boolean",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "extraction_confidence",
+      "type": "number",
+      "description": "",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "fingerprint",
+      "type": "string",
+      "description": "",
+      "required": false,
+      "example": null
+    }
+  ],
+  "trigger_conditions": [
+    {
+      "description": "A file has been uploaded and must be normalized before processing.",
+      "when_keywords": [
+        "upload",
+        "document",
+        "file",
+        "ingest",
+        "ocr"
+      ],
+      "when_inputs_present": [
+        "file_path"
+      ]
+    }
+  ],
+  "compatible_agents": [
+    "entity_extraction",
+    "graphrag_index_agent",
+    "document_classification_agent"
+  ],
+  "enables_agents": [
+    "entity_extraction",
+    "graphrag_index_agent",
+    "document_classification_agent",
+    "risk_analysis_agent"
+  ],
+  "workflow_patterns": [
+    {
+      "name": "kyc_ingestion_pipeline",
+      "description": "Ingest, extract entities, then validate KYC completeness.",
+      "sequence": [
+        "document_ingestion",
+        "entity_extraction",
+        "kyc_validator"
+      ]
+    },
+    {
+      "name": "graphrag_indexing",
+      "description": "Ingest and chunk a document for GraphRAG indexing.",
+      "sequence": [
+        "document_ingestion",
+        "graphrag_index_agent"
+      ]
+    },
+    {
+      "name": "classification_pipeline",
+      "description": "Ingest then classify the document.",
+      "sequence": [
+        "document_ingestion",
+        "document_classification_agent"
+      ]
+    }
+  ],
+  "clarification_questions": [
+    {
+      "id": "ocr_enabled",
+      "question": "Run OCR on scanned PDFs and images?",
+      "type": "boolean",
+      "choices": [],
+      "required": false,
+      "maps_to": "ocr_enabled"
+    },
+    {
+      "id": "chunk_strategy",
+      "question": "Which chunking strategy: fixed, semantic, or graphrag?",
+      "type": "string",
+      "choices": [],
+      "required": false,
+      "maps_to": "chunk_strategy"
+    }
+  ],
+  "configuration_parameters": [
+    {
+      "name": "ocr_enabled",
+      "type": "boolean",
+      "description": "Run OCR for scanned PDFs/images when needed.",
+      "required": false,
+      "default": true,
+      "secret": false
+    },
+    {
+      "name": "ocr_provider",
+      "type": "string",
+      "description": "OCR backend: azure or tesseract.",
+      "required": false,
+      "default": "tesseract",
+      "secret": false
+    },
+    {
+      "name": "ocr_text_threshold",
+      "type": "integer",
+      "description": "Below this many extracted chars, treat a PDF as scanned.",
+      "required": false,
+      "default": 32,
+      "secret": false
+    },
+    {
+      "name": "chunk_strategy",
+      "type": "string",
+      "description": "Chunking strategy: fixed, semantic, or graphrag.",
+      "required": false,
+      "default": "fixed",
+      "secret": false
+    },
+    {
+      "name": "chunk_size",
+      "type": "integer",
+      "description": "Target chunk size in characters.",
+      "required": false,
+      "default": 1000,
+      "secret": false
+    },
+    {
+      "name": "chunk_overlap",
+      "type": "integer",
+      "description": "Overlap between fixed chunks in characters.",
+      "required": false,
+      "default": 100,
+      "secret": false
+    },
+    {
+      "name": "id_hash_length",
+      "type": "integer",
+      "description": "Hex length of generated IDs.",
+      "required": false,
+      "default": 16,
+      "secret": false
+    },
+    {
+      "name": "language_detection",
+      "type": "string",
+      "description": "Language detection mode: off, heuristic, or llm.",
+      "required": false,
+      "default": "heuristic",
+      "secret": false
+    }
+  ],
+  "tech_stack": [
+    "python-3.12",
+    "pydantic-v2",
+    "pymupdf",
+    "python-docx",
+    "openpyxl",
+    "pillow"
+  ],
+  "integrations": [
+    {
+      "name": "azure_document_intelligence",
+      "description": "Cloud OCR.",
+      "required": false
+    },
+    {
+      "name": "tesseract",
+      "description": "Local OCR fallback.",
+      "required": false
+    },
+    {
+      "name": "azure_blob",
+      "description": "Source file storage.",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "contract_version": "1.1",
+  "agent_name": "missing_information_email_drafter",
+  "version": "1.0",
+  "category": "Quality & Compliance",
+  "kind": "llm",
+  "entrypoint": "agent_library.missing_information_email_drafter.agent:MissingInformationEmailDrafter",
+  "registry_name": "missing_information_email_drafter",
+  "inputs": [
+    {
+      "name": "missing_items",
+      "type": "array",
+      "semantic_type": "kyc.missing_items",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "client_name",
+      "type": "string",
+      "semantic_type": "kyc.client_name",
+      "required": false,
+      "description": "Recipient client/entity name.",
+      "example": null
+    },
+    {
+      "name": "source_doc",
+      "type": "string",
+      "semantic_type": "document.source_id",
+      "required": false,
+      "description": "Document the findings relate to.",
+      "example": null
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "semantic_type": "kyc.block_reason",
+      "required": false,
+      "description": "Validator's blocking reason.",
+      "example": null
+    },
+    {
+      "name": "missing_item_explanations",
+      "type": "object",
+      "semantic_type": "kyc.missing_item_explanations",
+      "required": false,
+      "description": "Per-field analyst explanations: field_name -> why it's needed.",
+      "example": null
+    },
+    {
+      "name": "relationship_manager",
+      "type": "string",
+      "semantic_type": "kyc.relationship_manager",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "analyst_name",
+      "type": "string",
+      "semantic_type": "kyc.analyst_name",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "jurisdiction",
+      "type": "string",
+      "semantic_type": "kyc.jurisdiction",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "onboarding_type",
+      "type": "string",
+      "semantic_type": "kyc.onboarding_type",
+      "required": false,
+      "description": "",
+      "example": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "subject",
+      "type": "string",
+      "semantic_type": "email.subject",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "body",
+      "type": "string",
+      "semantic_type": "email.body",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "requested_items",
+      "type": "array",
+      "semantic_type": "email.requested_items",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "compliance_summary",
+      "type": "string",
+      "semantic_type": "email.compliance_summary",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "review_required",
+      "type": "boolean",
+      "semantic_type": "email.review_required",
+      "required": false,
+      "description": "",
+      "example": null
+    }
+  ],
+  "depends_on": [
+    "kyc_validator"
+  ],
+  "enables": [],
+  "compatible_agents": [
+    "kyc_validator",
+    "entity_extraction"
+  ],
+  "consumes": [
+    "document.source_id",
+    "kyc.analyst_name",
+    "kyc.block_reason",
+    "kyc.client_name",
+    "kyc.jurisdiction",
+    "kyc.missing_item_explanations",
+    "kyc.missing_items",
+    "kyc.onboarding_type",
+    "kyc.relationship_manager"
+  ],
+  "produces": [
+    "email.body",
+    "email.compliance_summary",
+    "email.requested_items",
+    "email.review_required",
+    "email.subject"
+  ],
+  "workflow_position": {
+    "can_start": false,
+    "can_end": true,
+    "preferred_stage": "client_communication"
+  },
+  "idempotent": true,
+  "side_effects": false,
+  "default_retry": {
+    "max_attempts": 2,
+    "base_delay": 1.0
+  }
+}

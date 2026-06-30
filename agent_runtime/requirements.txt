@@ -1,0 +1,10 @@
+fastapi>=0.115
+pydantic>=2.7
+pydantic-settings>=2.3
+uvicorn[standard]>=0.30
+
+# Optional integrations (install as needed):
+# openai>=1.40
+# azure-storage-blob>=12.20
+# azure-identity>=1.17
+# sqlalchemy[asyncio]>=2.0

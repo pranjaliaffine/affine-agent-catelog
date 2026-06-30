@@ -1,0 +1,404 @@
+{
+  "policy_name": "kyc_ingestion_policy",
+  "version": "2026-03",
+  "fields": [
+    {
+      "name": "legal_entity_name",
+      "description": "Full registered legal name of the entity.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "entity_type",
+      "description": "Legal form of the entity.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": [
+        "corporation",
+        "llc",
+        "trust",
+        "partnership",
+        "foundation",
+        "individual",
+        "other"
+      ],
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "jurisdiction_of_incorporation",
+      "description": "Country/state of incorporation.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "incorporation_date",
+      "description": "Date the entity was incorporated.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "registered_address",
+      "description": "Official registered address.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "registration_number",
+      "description": "Company/registry number.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "tax_identification_number",
+      "description": "Tax identification number.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "business_activity",
+      "description": "Nature of business / industry.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "country_of_operation",
+      "description": "Primary country/countries of operation.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "account_purpose",
+      "description": "Stated purpose of the account/relationship.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "ownership_structure",
+      "description": "Description of the ownership structure.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "ubo_identification",
+      "description": "At least one ultimate beneficial owner identified.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [
+        "ubo_full_name",
+        "ubo_ownership_percentage"
+      ],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "ubo_full_name",
+      "description": "Full legal name of each UBO.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "ubo_nationality",
+      "description": "Nationality of each UBO.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "ubo_ownership_percentage",
+      "description": "Ownership percentage held by each UBO.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "ubo_verification_document",
+      "description": "Identity verification document for each UBO.",
+      "required": false,
+      "required_if": [],
+      "must_be_declared": true,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "authorized_signatories",
+      "description": "Persons authorised to act for the entity.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "director_information",
+      "description": "Details of directors / governing persons.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "source_of_funds",
+      "description": "Origin of the funds used in the relationship.",
+      "required": false,
+      "required_if": [],
+      "must_be_declared": true,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "source_of_wealth",
+      "description": "Origin of the client's overall wealth.",
+      "required": false,
+      "required_if": [
+        {
+          "when": "client_type",
+          "equals": [
+            "high_net_worth",
+            "individual",
+            "corporate"
+          ]
+        }
+      ],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "pep_status",
+      "description": "Politically Exposed Person status declaration.",
+      "required": false,
+      "required_if": [],
+      "must_be_declared": true,
+      "allowed_values": [
+        "none",
+        "domestic_pep",
+        "foreign_pep",
+        "international_org_pep"
+      ],
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "sanctions_screening",
+      "description": "Sanctions screening result declaration.",
+      "required": false,
+      "required_if": [],
+      "must_be_declared": true,
+      "allowed_values": [
+        "clear",
+        "potential_match",
+        "confirmed_match",
+        "not_screened"
+      ],
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "adverse_media_check",
+      "description": "Adverse media screening result.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": [
+        "clear",
+        "findings",
+        "not_screened"
+      ],
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "regulatory_status",
+      "description": "Regulatory/licensing status of the entity.",
+      "required": false,
+      "required_if": [],
+      "must_be_declared": true,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "expected_transaction_volume",
+      "description": "Expected number/frequency of transactions.",
+      "required": false,
+      "required_if": [
+        {
+          "when": "onboarding_type",
+          "equals": [
+            "full",
+            "enhanced"
+          ]
+        }
+      ],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "expected_transaction_value",
+      "description": "Expected monetary value of transactions.",
+      "required": false,
+      "required_if": [
+        {
+          "when": "onboarding_type",
+          "equals": [
+            "full",
+            "enhanced"
+          ]
+        }
+      ],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "financial_statements",
+      "description": "Recent financial statements.",
+      "required": false,
+      "required_if": [
+        {
+          "when": "client_type",
+          "equals": [
+            "corporate"
+          ]
+        }
+      ],
+      "must_be_declared": false,
+      "allowed_values": null,
+      "field_dependencies": [],
+      "severity": "warning",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    },
+    {
+      "name": "beneficial_ownership_threshold",
+      "description": "Declared threshold used to identify UBOs.",
+      "required": true,
+      "required_if": [],
+      "must_be_declared": false,
+      "allowed_values": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "field_dependencies": [],
+      "severity": "blocking",
+      "applies_to_client_types": null,
+      "applies_to_onboarding_types": null
+    }
+  ]
+}

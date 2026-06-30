@@ -1,0 +1,10 @@
+{
+  "document-ingestion-agent": "document_ingestion",
+  "document_ingestion_agent": "document_ingestion",
+  "entity-extraction-agent": "entity_extraction",
+  "entity_extraction_agent": "entity_extraction",
+  "kyc-policy-completeness-validator": "kyc_validator",
+  "kyc_policy_completeness_validator": "kyc_validator",
+  "missing-information-email-drafter": "missing_information_email_drafter",
+  "missing_information_email_drafter_agent": "missing_information_email_drafter"
+}

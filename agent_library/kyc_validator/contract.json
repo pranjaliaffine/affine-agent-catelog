@@ -1,0 +1,163 @@
+{
+  "contract_version": "1.1",
+  "agent_name": "kyc_validator",
+  "version": "2026-03",
+  "category": "Quality & Compliance",
+  "kind": "llm",
+  "entrypoint": "agent_library.kyc_validator.agent:KYCPolicyCompletenessValidator",
+  "registry_name": "kyc_validator",
+  "inputs": [
+    {
+      "name": "entities",
+      "type": "array",
+      "semantic_type": "kyc.entities",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "ownership_relationships",
+      "type": "array",
+      "semantic_type": "kyc.ownership_relationships",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "ubo_registry",
+      "type": "array",
+      "semantic_type": "kyc.ubo_registry",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "source_document_text",
+      "type": "string",
+      "semantic_type": "document.text",
+      "required": false,
+      "description": "Original document text for evidence mapping.",
+      "example": null
+    },
+    {
+      "name": "kyc_policy",
+      "type": "object",
+      "semantic_type": "kyc.policy",
+      "required": false,
+      "description": "Policy to validate against; default loaded if absent.",
+      "example": null
+    },
+    {
+      "name": "jurisdiction",
+      "type": "string",
+      "semantic_type": "kyc.jurisdiction",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "onboarding_type",
+      "type": "string",
+      "semantic_type": "kyc.onboarding_type",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "client_type",
+      "type": "string",
+      "semantic_type": "kyc.client_type",
+      "required": false,
+      "description": "",
+      "example": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "is_blocking",
+      "type": "boolean",
+      "semantic_type": "kyc.is_blocking",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "missing_items",
+      "type": "array",
+      "semantic_type": "kyc.missing_items",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "semantic_type": "kyc.block_reason",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "extracted_policy_fields",
+      "type": "object",
+      "semantic_type": "kyc.policy_fields",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "compliance_gaps",
+      "type": "array",
+      "semantic_type": "kyc.compliance_gaps",
+      "required": false,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "recommendations",
+      "type": "array",
+      "semantic_type": "kyc.recommendations",
+      "required": false,
+      "description": "",
+      "example": null
+    }
+  ],
+  "depends_on": [
+    "entity_extraction"
+  ],
+  "enables": [
+    "missing_information_email_drafter",
+    "ubo_analysis_engine",
+    "kyc_risk_scoring_agent"
+  ],
+  "compatible_agents": [
+    "entity_extraction",
+    "missing_information_email_drafter",
+    "ubo_analysis_engine"
+  ],
+  "consumes": [
+    "document.text",
+    "kyc.client_type",
+    "kyc.entities",
+    "kyc.jurisdiction",
+    "kyc.onboarding_type",
+    "kyc.ownership_relationships",
+    "kyc.policy",
+    "kyc.ubo_registry"
+  ],
+  "produces": [
+    "kyc.block_reason",
+    "kyc.compliance_gaps",
+    "kyc.is_blocking",
+    "kyc.missing_items",
+    "kyc.policy_fields",
+    "kyc.recommendations"
+  ],
+  "workflow_position": "validation_gate",
+  "idempotent": true,
+  "side_effects": false,
+  "default_retry": {
+    "max_attempts": 2,
+    "base_delay": 1.0
+  }
+}

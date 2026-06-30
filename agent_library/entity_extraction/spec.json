@@ -1,0 +1,222 @@
+{
+  "agent_name": "entity_extraction",
+  "version": "1.0",
+  "category": "Document & Data",
+  "description": "Extracts entities, ownership relationships, and UBO registry records from corporate KYC document text into structured JSON for SQL persistence. Generates deterministic SHA1 IDs when source IDs are absent. Origin: JPMC KYC Risk Pre-Screening (UBO GraphRAG).",
+  "kind": "llm",
+  "capabilities": [
+    {
+      "name": "entity_extraction",
+      "description": "Identify legal entities and persons."
+    },
+    {
+      "name": "ownership_graph_extraction",
+      "description": "Extract ownership/control edges."
+    },
+    {
+      "name": "ubo_identification",
+      "description": "Identify ultimate beneficial owners."
+    },
+    {
+      "name": "document_understanding",
+      "description": "Interpret unstructured KYC text."
+    }
+  ],
+  "keywords": [
+    "kyc",
+    "ubo",
+    "entity-extraction",
+    "ownership",
+    "aml",
+    "compliance",
+    "graphrag",
+    "due-diligence",
+    "corporate-registry",
+    "beneficial-owner"
+  ],
+  "business_use_cases": [
+    "KYC risk pre-screening for corporate onboarding.",
+    "Ultimate Beneficial Owner discovery and registry population.",
+    "AML investigations requiring corporate ownership graphs.",
+    "Building a UBO GraphRAG knowledge base from filings."
+  ],
+  "required_inputs": [
+    {
+      "name": "document_text",
+      "type": "string",
+      "description": "Plain text of the KYC document (extracted upstream).",
+      "required": true,
+      "example": null
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "description": "Original filename.",
+      "required": false,
+      "example": null
+    },
+    {
+      "name": "source_document_id",
+      "type": "string",
+      "description": "Caller-supplied document identifier, if any.",
+      "required": false,
+      "example": null
+    }
+  ],
+  "produced_outputs": [
+    {
+      "name": "entities",
+      "type": "array",
+      "description": "",
+      "required": true,
+      "example": null
+    },
+    {
+      "name": "ownership_relationships",
+      "type": "array",
+      "description": "",
+      "required": true,
+      "example": null
+    },
+    {
+      "name": "ubo_registry",
+      "type": "array",
+      "description": "",
+      "required": true,
+      "example": null
+    },
+    {
+      "name": "extraction_confidence",
+      "type": "number",
+      "description": "Overall confidence in the extraction, 0\u20131.",
+      "required": false,
+      "example": null
+    }
+  ],
+  "trigger_conditions": [
+    {
+      "description": "A KYC document needs structured entity/UBO extraction.",
+      "when_keywords": [
+        "kyc",
+        "ubo",
+        "ownership",
+        "incorporation",
+        "beneficial owner"
+      ],
+      "when_inputs_present": [
+        "document_text"
+      ]
+    }
+  ],
+  "compatible_agents": [
+    "document_ingestion_agent"
+  ],
+  "enables_agents": [
+    "ubo_graph_builder",
+    "sanctions_screening_agent",
+    "kyc_risk_scoring_agent"
+  ],
+  "workflow_patterns": [
+    {
+      "name": "kyc_prescreening",
+      "description": "Ingest a document, extract the ownership graph, then score risk.",
+      "sequence": [
+        "document_ingestion_agent",
+        "entity_extraction",
+        "ubo_graph_builder",
+        "kyc_risk_scoring_agent"
+      ]
+    },
+    {
+      "name": "standalone_extraction",
+      "description": "Extract structured KYC data from already-extracted text.",
+      "sequence": [
+        "entity_extraction"
+      ]
+    }
+  ],
+  "clarification_questions": [
+    {
+      "id": "include_low_confidence",
+      "question": "Include low-confidence extractions in the output?",
+      "type": "boolean",
+      "choices": [],
+      "required": false,
+      "maps_to": "include_low_confidence"
+    },
+    {
+      "id": "min_confidence",
+      "question": "Minimum confidence threshold for retained records (0\u20131)?",
+      "type": "number",
+      "choices": [],
+      "required": false,
+      "maps_to": "min_confidence"
+    }
+  ],
+  "configuration_parameters": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "description": "Sampling temperature; 0 for deterministic extraction.",
+      "required": false,
+      "default": 0.0,
+      "secret": false
+    },
+    {
+      "name": "max_output_tokens",
+      "type": "integer",
+      "description": "Maximum tokens for the model's JSON response.",
+      "required": false,
+      "default": 4096,
+      "secret": false
+    },
+    {
+      "name": "id_hash_length",
+      "type": "integer",
+      "description": "Hex length of generated SHA1 IDs.",
+      "required": false,
+      "default": 16,
+      "secret": false
+    },
+    {
+      "name": "min_confidence",
+      "type": "number",
+      "description": "Drop records below this confidence when filtering is on.",
+      "required": false,
+      "default": 0.0,
+      "secret": false
+    },
+    {
+      "name": "include_low_confidence",
+      "type": "boolean",
+      "description": "If False, records below min_confidence are discarded.",
+      "required": false,
+      "default": true,
+      "secret": false
+    }
+  ],
+  "tech_stack": [
+    "python-3.12",
+    "pydantic-v2",
+    "azure-openai",
+    "pymupdf",
+    "python-docx"
+  ],
+  "integrations": [
+    {
+      "name": "azure_openai",
+      "description": "LLM structured extraction.",
+      "required": true
+    },
+    {
+      "name": "azure_blob",
+      "description": "Source document storage.",
+      "required": false
+    },
+    {
+      "name": "azure_sql",
+      "description": "Persistence of extracted records.",
+      "required": false
+    }
+  ]
+}

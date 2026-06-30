@@ -1,0 +1,81 @@
+{
+  "contract_version": "1.1",
+  "agent_name": "entity_extraction",
+  "version": "1.0",
+  "category": "Document & Data",
+  "kind": "llm",
+  "entrypoint": "agent_library.entity_extraction.agent:EntityExtractionAgent",
+  "registry_name": "entity_extraction",
+  "inputs": [
+    {
+      "name": "document_text",
+      "type": "string",
+      "semantic_type": "document.text",
+      "required": true,
+      "description": "Plain text of the KYC document (extracted upstream).",
+      "example": null
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "semantic_type": "document.filename",
+      "required": false,
+      "description": "Original filename.",
+      "example": null
+    },
+    {
+      "name": "source_document_id",
+      "type": "string",
+      "semantic_type": "document.source_id",
+      "required": false,
+      "description": "Caller-supplied document identifier, if any.",
+      "example": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "entities",
+      "type": "array",
+      "semantic_type": "kyc.entities",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "ownership_relationships",
+      "type": "array",
+      "semantic_type": "kyc.ownership_relationships",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "ubo_registry",
+      "type": "array",
+      "semantic_type": "kyc.ubo_registry",
+      "required": true,
+      "description": "",
+      "example": null
+    },
+    {
+      "name": "extraction_confidence",
+      "type": "number",
+      "semantic_type": "kyc.extraction_confidence",
+      "required": false,
+      "description": "Overall confidence in the extraction, 0\u20131.",
+      "example": null
+    }
+  ],
+  "depends_on": [],
+  "enables": [
+    "ubo_graph_builder",
+    "sanctions_screening_agent",
+    "kyc_risk_scoring_agent"
+  ],
+  "idempotent": true,
+  "side_effects": false,
+  "default_retry": {
+    "max_attempts": 2,
+    "base_delay": 1.0
+  }
+}
